@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아르카 공화국 - 자유와 정의, 그리고 공정의 나라</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* 헤더 */
+        header {
+            background: linear-gradient(135deg, #152384 0%, #003478 100%);
+            color: white;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 0;
+            font-size: 0.85rem;
+        }
+
+        .top-bar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .top-links a:hover {
+            opacity: 1;
+        }
+
+        .header-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .emblem {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .site-title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .site-title p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: #FED700;
+        }
+
+        /* 햄버거 메뉴 버튼 */
+        .menu-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* 네비게이션 */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+
+        nav.active {
+            max-height: 500px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            display: block;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #152384 0%, #003478 50%, #152384 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .motto {
+            font-size: 1.5rem;
+            color: #FED700;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: #FED700;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 1rem;
+        }
+
+        /* 컨테이너 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* 섹션 */
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #152384;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #FED700;
+        }
+
+        /* 정보 그리드 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #152384;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .info-card h3 {
+            color: #152384;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card .icon {
+            font-size: 1.8rem;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-table td {
+            padding: 12px 8px;
+        }
+
+        .info-table td:first-child {
+            font-weight: 600;
+            color: #152384;
+            width: 40%;
+        }
+
+        /* 타임라인 */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #FED700;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #152384;
+            border: 3px solid #FED700;
+        }
+
+        .timeline-date {
+            color: #152384;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 버튼 */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn, .btn-secondary {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn {
+            background: #152384;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #003478;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(21, 35, 132, 0.3);
+        }
+
+        .btn-secondary {
+            background: #FED700;
+            color: #152384;
+        }
+
+        .btn-secondary:hover {
+            background: #e5c200;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(254, 215, 0, 0.3);
+        }
+
+        /* 푸터 */
+        footer {
+            background: #152384;
+            color: white;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #FED700;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FED700;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-bottom p {
+            margin: 5px 0;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero .motto {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav li {
+                width: 100%;
+            }
+
+            .header-main {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <span>🇰🇷 Republic of Arka</span>
+                <div class="top-links">
+                    <a href="#about">소개</a>
+                    <a href="#contact">연락처</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="logo-section">
+                <div class="emblem">🏛️</div>
+                <div class="site-title">
+                    <h1>아르카 공화국</h1>
+                    <p>Republic of Arka</p>
+                </div>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰ 메뉴</button>
+        </div>
+
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#about">국가소개</a></li>
+                <li><a href="#government">정부조직</a></li>
+                <li><a href="#economy">경제</a></li>
+                <li><a href="#culture">문화·관광</a></li>
+                <li><a href="#history">역사</a></li>
+                <li><a href="#contact">연락처</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>아르카 공화국</h2>
+            <p class="motto">"자유와 정의, 그리고 공정의 나라"</p>
+            <p>신성하고 고귀한 아르카 공화국에 오신 것을 환영합니다.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <h3>2025.8.17</h3>
+                    <p>건국일</p>
+                </div>
+                <div class="stat-card">
+                    <h3>AAA</h3>
+                    <p>국가신용등급</p>
+                </div>
+                <div class="stat-card">
+                    <h3>40+</h3>
+                    <p>수교국</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="container">
+        <!-- 국가 개요 -->
+        <section id="about">
+            <h2 class="section-title">🏛️ 국가 개요</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><span class="icon">📍</span>기본 정보</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>정식 국명</td>
+                            <td>아르카 공화국<br>(Republic of Arka)</td>
+                        </tr>
+                        <tr>
+                            <td>건국일</td>
+                            <td>2025년 8월 17일</td>
+                        </tr>
+                        <tr>
+                            <td>국가 코드</td>
+                            <td>817, ARKA, AR</td>
+                        </tr>
+                        <tr>
+                            <td>인터넷 도메인</td>
+                            <td>.ar</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">💰</span>경제 정보</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>통화</td>
+                            <td>신뇽 (Shineong)</td>
+                        </tr>
+                        <tr>
+                            <td>환율</td>
+                            <td>1신뇽 = 2원</td>
+                        </tr>
+                        <tr>
+                            <td>국가 수입</td>
+                            <td>6억 신뇽</td>
+                        </tr>
+                        <tr>
+                            <td>시간대</td>
+                            <td>UTC+09:00</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">⚖️</span>정치 체제</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>정치 형태</td>
+                            <td>입헌군주제</td>
+                        </tr>
+                        <tr>
+                            <td>국가원수</td>
+                            <td>황제</td>
+                        </tr>
+                        <tr>
+                            <td>입법부</td>
+                            <td>단원제 의회</td>
+                        </tr>
+                        <tr>
+                            <td>의석수</td>
+                            <td>300석</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🎯</span>국가 이념</h3>
+                    <p><strong>건국 이념:</strong> 자유와 정의, 그리고 공정</p>
+                    <p style="margin-top: 15px;">모든 국민이 자유롭고 평등한 사회를 지향하며, 정의로운 법치주의를 바탕으로 공정한 기회가 보장되는 나라를 만들어갑니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 정부 조직 -->
+        <section id="government">
+            <h2 class="section-title">🏛️ 국가 구성</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><span class="icon">👑</span>황실</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>황제</td>
+                            <td>신뇽</td>
+                        </tr>
+                        <tr>
+                            <td>황태자</td>
+                            <td>김경제</td>
+                        </tr>
+                        <tr>
+                            <td>궁무처장</td>
+                            <td>크크다스</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">👔</span>행정부</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>총리</td>
+                            <td>김정치</td>
+                        </tr>
+                        <tr>
+                            <td>대외정책부 장관</td>
+                            <td>대헝</td>
+                        </tr>
+                        <tr>
+                            <td>미래기획부 장관</td>
+                            <td>민</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🏛️</span>입법부</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>의회 구성</td>
+                            <td>단원제</td>
+                        </tr>
+                        <tr>
+                            <td>총 의석수</td>
+                            <td>300석</td>
+                        </tr>
+                        <tr>
+                            <td>새정치당</td>
+                            <td>220석</td>
+                      </tr>
+                        <tr>
+                            <td>열린민주당</td>
+                            <td>80석</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🔐</span>특수기관</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>중앙선거관리위원장</td>
+                            <td>김경제</td>
+                        </tr>
+                        <tr>
+                            <td>중앙은행 총재</td>
+                            <td>신뇽</td>
+                        </tr>
+                        <tr>
+                            <td>통계청장</td>
+                            <td>김정치</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 경제 -->
+        <section id="economy">
+            <h2 class="section-title">💼 경제</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><span class="icon">💰</span>국가 재정</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>국가 수입</td>
+                            <td>6억 신뇽</td>
+                        </tr>
+                        <tr>
+                            <td>국채 발행액</td>
+                            <td>60억 신뇽</td>
+                        </tr>
+                        <tr>
+                            <td>기준금리</td>
+                            <td>5%</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🏢</span>주요 산업</h3>
+                    <p><strong>제조업:</strong> 가전제품 생산 중심</p>
+                    <p><strong>관광업:</strong> 리버테리움, 경스산, 온천 등</p>
+                    <p><strong>서비스업:</strong> 금융, IT, 교육 분야 발전</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">💱</span>통화 정보</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>공식 통화</td>
+                            <td>신뇽 (Shineong)</td>
+                        </tr>
+                        <tr>
+                            <td>환율</td>
+                            <td>1신뇽 = 2원</td>
+                        </tr>
+                        <tr>
+                            <td>통화 기호</td>
+                            <td>SN</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">⭐</span>신용등급</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td>무디스</td>
+                            <td>Aaa</td>
+                        </tr>
+                        <tr>
+                            <td>S&P</td>
+                            <td>AAA</td>
+                        </tr>
+                        <tr>
+                            <td>Fitch</td>
+                            <td>AAA</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 주요 도시 -->
+        <section id="cities">
+            <h2 class="section-title">🏙️ 주요 도시</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><span class="icon">🏛️</span>아르카 시티</h3>
+                    <p>수도이자 최대 도시. 정치, 경제, 문화의 중심지로 경스산과 온천이 유명한 관광지입니다.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🗽</span>리버테리움</h3>
+                    <p>제2도시. 자유로운 분위기로 많은 관광객을 끌어들이는 특색있는 도시입니다.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🏗️</span>민스그라드</h3>
+                    <p>제3도시. 온천과 문화 관광지로 유명합니다.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🏛️</span>아고라부르크</h3>
+                    <p>제4도시. 발전하고 있는 신흥 도시입니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 문화 및 관광 -->
+        <section id="culture">
+            <h2 class="section-title">🎭 문화 및 관광</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><span class="icon">🏞️</span>관광 명소</h3>
+                    <p><strong>리버테리움:</strong> 자유로운 분위기의 관광 중심지</p>
+                    <p><strong>경스산:</strong> 아르카 민스그라드와 아르카시티의 명산</p>
+                    <p><strong>온천:</strong> 민스그라드와 아르카시티의 유명 온천</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🎨</span>예술</h3>
+                    <p>스카이돔 2호점 내부에 국립미술관이 위치해 있으며, 다양한 예술 작품을 전시하고 있습니다.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">⚾</span>체육</h3>
+                    <p><strong>ARK 야구 리그</strong> 설립 진행 중</p>
+                    <p>국민들의 건강한 여가생활을 위한 다양한 스포츠 시설을 운영하고 있습니다.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🎉</span>국경일</h3>   
+                    <p><strong>8월 17일:</strong> 아르카의 날</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 역사 -->
+        <section id="history">
+            <h2 class="section-title">📜 역사</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2025년 8월 17일</div>
+                    <div class="timeline-content">
+                        <strong>아르카 공화국 건국</strong><br>
+                        김정치, 민, 대헝, 유일 등의 주도로 건국준비위원회를 거쳐 정식 건국
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025년 8월 23일</div>
+                    <div class="timeline-content">
+                        <strong>초대 총선거 실시</strong><br>
+                        새정치당과 열린민주당이 각각 100석을 획득하며 양당 체제 확립
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025년 8월 26일</div>
+                    <div class="timeline-content">
+                        <strong>네프티스 가입</strong><br>
+                        국제사회의 일원으로 공식 승인
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025년 9월 6일</div>
+                    <div class="timeline-content">
+                        <strong>초대 대통령 선거</strong><br>
+                        민주적 선거를 통한 첫 대통령 선출
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025년 11월 2일</div>
+                    <div class="timeline-content">
+                        <strong>2대 대통령 로스 당선</strong><br>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025년 11월 5일</div>
+                    <div class="timeline-content">
+                        <strong>아르카 의회 해산</strong><br>
+                        로스 정부 하에서 의회 재편
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2025년 12월 27일</div>
+                    <div class="timeline-content">
+                        <strong>카카오톡 지부 철회</strong>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2026년 1월 31일</div>
+                    <div class="timeline-content">
+                        <strong>카카오톡 지부 복구</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 외교 -->
+        <section id="diplomacy">
+            <h2 class="section-title">🤝 외교</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><span class="icon">🌐</span>수교국</h3>
+                    <p>약 60여 개국과 외교 관계를 수립하고 있으며, 국제사회에서 적극적인 역할을 수행하고 있습니다.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🛡️</span>동맹국</h3>
+                    <p><strong>주요 동맹:</strong> 로마, 오스만 등</p>
+                    <p>상호 안보 협력 및 경제 교류를 활발히 진행하고 있습니다.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">🔐</span>혈맹</h3>
+                    <p>대한민국(흑성)</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">⚖️</span>외교 이념</h3>
+                    <p>인류제국의 반 평화 · 정의 · 자유 행위 반대</p>
+                    <p>국제 평화와 안정을 위한 적극적 기여</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 법률 정보 -->
+        <section id="laws">
+            <h2 class="section-title">⚖️ 법률 정보</h2>
+            <div class="info-card">
+                <h3><span class="icon">📚</span>현행법</h3>
+                <div class="btn-group">
+                    <a href="https://docs.google.com/document/d/18JY3TtGrja33_Zvrz_3had1ZdH2SczeqiR3r_NTLQF8/edit?usp=drivesdk" class="btn" target="_blank">
+                        「직무충실의무 등에 관한 법률」
+                    </a>
+                    <a href="https://docs.google.com/document/d/1_x7UN9KEoUE0STgV1Jd9fIQLEphIYb9xFpj4hs3QEzA/edit?usp=drivesdk" class="btn" target="_blank">
+                        「의회법」
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 연락처 -->
+        <section id="contact">
+            <h2 class="section-title">📞 연락처 및 공식 채널</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><span class="icon">💬</span>카카오톡 지부</h3>
+                    <p>아르카 공화국의 공식 카카오톡 채널입니다.</p>
+                    <div class="btn-group">
+                        <a href="https://open.kakao.com/o/gJjp14Hh" class="btn-secondary" target="_blank">
+                            카카오톡 지부 방문
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="icon">📱</span>밴드 지부</h3>
+                    <p>아르카 공화국의 공식 밴드 채널입니다.</p>
+                    <div class="btn-group">
+                        <a href="https://band.us/n/a5a2bbl3q284y" class="btn-secondary" target="_blank">
+                            밴드 지부 방문
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>아르카 공화국</h4>
+                <p>자유와 정의, 그리고 공정의 나라</p>
+                <p style="margin-top: 15px; color: #888;">
+                    Republic of Arka<br>
+                    신성하고 고귀한 아르카 공화국
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>주요 링크</h4>
+                <ul>
+                    <li><a href="#government">정부조직</a></li>
+                    <li><a href="#economy">경제정보</a></li>
+                    <li><a href="#laws">법률정보</a></li>
+                    <li><a href="#culture">문화관광</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>공식 채널</h4>
+                <ul>
+                    <li><a href="https://open.kakao.com/o/gJjp14Hh" target="_blank">카카오톡 지부</a></li>
+                    <li><a href="https://band.us/n/a5a2bbl3q284y" target="_blank">밴드 지부</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>정보</h4>
+                <ul>
+                    <li>국가코드: 817, ARKA, AR</li>
+                    <li>ccTLD: .ar</li>
+                    <li>시간대: UTC+09:00</li>
+                    <li>통화: 신뇽</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025-2026 Republic of Arka. All rights reserved.</p>
+            <p>본 웹사이트는 카카오톡 가상국가 아르카 공화국의 공식 홈페이지입니다.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        // 메뉴 링크 클릭 시 메뉴 자동으로 닫기
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                const nav = document.getElementById('mainNav');
+                nav.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
